@@ -632,7 +632,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     try{await needLeaflet();}catch(e){mapInfo.textContent='Zemljevida ni bilo mogoče naložiti. Mesto groba lahko opišete v sporočilu.';return;}
     if(!map){
       map=L.map('map',{zoomControl:true,attributionControl:true});
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,attribution:'Posnetek © Esri, Maxar'}).on('tileload',()=>{tileOK=true;}).on('tileerror',()=>{if(!tileOK)mapInfo.textContent='Satelitski posnetek se v predogledu ne naloži; na objavljeni strani bo viden. Oznako lahko vseeno postavite.';}).addTo(map);
+      L.tileLayer.wms('https://ipi.eprostor.gov.si/wms-si-gurs-dts/ows',{layers:'SI.GURS.ZPDZ:DOF025_3857',format:'image/jpeg',version:'1.3.0',tileSize:512,maxZoom:21,attribution:'Ortofoto © <a href="https://www.e-prostor.gov.si/" target="_blank" rel="noopener">GURS</a>'}).on('tileload',()=>{tileOK=true;}).on('tileerror',()=>{if(!tileOK)mapInfo.textContent='Satelitski posnetek se v predogledu ne naloži; na objavljeni strani bo viden. Oznako lahko vseeno postavite.';}).addTo(map);
       map.on('click',e=>{
         if(mark)mark.setLatLng(e.latlng);else mark=L.circleMarker(e.latlng,{radius:9,color:'#fff',weight:3,fillColor:'#c9a77c',fillOpacity:1}).addTo(map);
         grobLL.value=e.latlng.lat.toFixed(6)+','+e.latlng.lng.toFixed(6);mapReset.hidden=false;mapInfo.textContent='Grob je označen. Če ni prav, tapnite drugo mesto.';sum();
